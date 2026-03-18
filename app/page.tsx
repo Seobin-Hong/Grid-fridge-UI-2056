@@ -4,11 +4,31 @@ import { useEffect, useRef, useState } from "react";
 
 export default function GridFridge2066UI() {
   const inventory = [
-    { name: "Filtered Water", qty: "12%", status: "Critical" },
-    { name: "Milk", qty: "18%", status: "Low" },
-    { name: "Eggs", qty: "3 units", status: "Limited" },
-    { name: "Butter", qty: "9%", status: "Critical" },
-    { name: "Greens", qty: "21%", status: "Consume Soon" },
+    {
+      name: "Bread",
+      qty: "12%",
+      status: "Critical",
+      image: "bread.jpg",
+    },
+    {
+      name: "Milk",
+      qty: "9%",
+      status: "Low",
+      image: "Milk.png",
+    },
+    {
+      name: "Eggs",
+      qty: "3 units",
+      status: "Limited",
+      image: "egg.png",
+    },
+    {
+      name: "Butter",
+      qty: "9%",
+      status: "Critical",
+      image: "butter.png",
+    },
+   
   ];
 
   const suggestions = [
@@ -159,7 +179,7 @@ export default function GridFridge2066UI() {
           setDoorOpenCount((prevCount) => {
             const nextCount = prevCount + 1;
 
-            if (nextCount >= 5) {
+            if (nextCount >= 3) {
               setShowAd(true);
               setShowLockedMessage(false);
               setLockedVisible(false);
@@ -231,14 +251,14 @@ export default function GridFridge2066UI() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f5f7f8] p-6 font-sans text-[#111111] md:p-8">
+    <div className="min-h-screen bg-[#f5f7f8] p-6 font-sans text-[#ed1f24] md:p-8">
       <video ref={videoRef} className="hidden" autoPlay playsInline muted />
       <canvas ref={hiddenCanvasRef} className="hidden" />
 
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
-        <div className="flex items-center justify-between border-b border-black/10 px-6 py-4 md:px-8 md:py-5">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#ed1f24]/10 bg-white shadow-[0_10px_40px_rgba(237,31,36,0.04)]">
+        <div className="flex items-center justify-between border-b border-[#ed1f24]/10 px-6 py-4 md:px-8 md:py-5">
           <div>
-            <div className="text-[11px] uppercase tracking-[0.35em] text-black/40">
+            <div className="text-[11px] uppercase tracking-[0.35em] text-[#ed1f24]/40">
               Grid Domestic Interface
             </div>
 
@@ -255,7 +275,7 @@ export default function GridFridge2066UI() {
           </div>
 
           <div className="text-right">
-            <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+            <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
               Local Time
             </div>
 
@@ -274,17 +294,17 @@ export default function GridFridge2066UI() {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12">
-          <aside className="border-b border-black/10 bg-[#fafbfb] p-6 md:p-8 xl:col-span-3 xl:border-r xl:border-b-0">
+          <aside className="border-b border-[#ed1f24]/10 bg-[#fafbfb] p-6 md:p-8 xl:col-span-3 xl:border-r xl:border-b-0">
             <div className="space-y-6">
               <div>
-                <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                   Date
                 </div>
-                <p className="mt-2 text-lg font-medium">11 March 2066</p>
+                <p className="mt-2 text-lg font-medium">19 March 2056</p>
               </div>
 
               <div>
-                <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                   Outdoor Weather
                 </div>
                 <div className="mt-2 flex items-end justify-between">
@@ -292,12 +312,12 @@ export default function GridFridge2066UI() {
                     <p className="text-4xl font-semibold tracking-[-0.06em]">
                       14°C
                     </p>
-                    <p className="mt-1 text-sm text-black/55">
+                    <p className="mt-1 text-sm text-[#ed1f24]/55">
                       Clouded / Light wind
                     </p>
                   </div>
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white text-black/55">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#ed1f24]/10 bg-white text-[#ed1f24]/55">
                     ☁
                   </div>
                 </div>
@@ -310,25 +330,25 @@ export default function GridFridge2066UI() {
                 <MetricCard label="Cooling Status" value="Stable" />
               </div>
 
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
-                <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+              <div className="rounded-2xl border border-[#ed1f24]/10 bg-white p-4">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                   System State
                 </div>
-                <div className="mt-3 space-y-2 text-sm text-black/65">
+                <div className="mt-3 space-y-2 text-sm text-[#ed1f24]/65">
                   <p>Freshness retention operating within safe range.</p>
                   <p>Predictive restock model active.</p>
                   <p>Household consumption tracking enabled.</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
-                <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+              <div className="rounded-2xl border border-[#ed1f24]/10 bg-white p-4">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                   Camera / Door Activity
                 </div>
-                <div className="mt-3 space-y-2 text-sm text-black/65">
+                <div className="mt-3 space-y-3 text-sm text-[#ed1f24]/65">
                   <p>
                     Camera status:{" "}
-                    <span className="font-medium text-black">
+                    <span className="font-medium text-[#ed1f24]">
                       {cameraReady
                         ? "Active"
                         : cameraDenied
@@ -336,13 +356,22 @@ export default function GridFridge2066UI() {
                         : "Connecting..."}
                     </span>
                   </p>
-                  <p>
-                    Light-trigger count:{" "}
-                    <span className="font-medium text-black">
-                      {doorOpenCount} / 5
-                    </span>
-                  </p>
-                  <p className="text-black/50">
+
+                  <div className="rounded-2xl border border-[#ed1f24]/10 bg-[#fcfcfc] px-4 py-4">
+                    <div className="text-[10px] uppercase tracking-[0.24em] text-[#ed1f24]/35">
+                      Light-trigger count
+                    </div>
+                    <div className="mt-2 flex items-end gap-2">
+                      <span className="text-5xl font-semibold leading-none tracking-[-0.08em] md:text-6xl">
+                        {doorOpenCount}
+                      </span>
+                      <span className="pb-1 text-xl font-medium tracking-[-0.04em] text-[#ed1f24]/55 md:text-2xl">
+                        / 3
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-[#ed1f24]/50">
                     Sudden high light exposure is interpreted as door access.
                   </p>
                 </div>
@@ -350,10 +379,10 @@ export default function GridFridge2066UI() {
             </div>
           </aside>
 
-          <main className="border-b border-black/10 p-6 md:p-8 xl:col-span-6 xl:border-r xl:border-b-0">
+          <main className="border-b border-[#ed1f24]/10 p-6 md:p-8 xl:col-span-6 xl:border-r xl:border-b-0">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                   Refrigerated Inventory
                 </div>
                 <h2 className="mt-2 text-2xl font-medium tracking-[-0.04em]">
@@ -361,7 +390,7 @@ export default function GridFridge2066UI() {
                 </h2>
               </div>
 
-              <div className="rounded-full border border-black/10 px-3 py-1.5 text-xs uppercase tracking-[0.25em] text-black/45">
+              <div className="rounded-full border border-[#ed1f24]/10 px-3 py-1.5 text-xs uppercase tracking-[0.25em] text-[#ed1f24]/45">
                 Synced 08:41
               </div>
             </div>
@@ -370,21 +399,29 @@ export default function GridFridge2066UI() {
               {inventory.map((item) => (
                 <div
                   key={item.name}
-                  className="grid grid-cols-[1.4fr_0.8fr_0.8fr] items-center rounded-2xl border border-black/10 bg-[#fcfcfc] px-4 py-4"
+                  className="grid grid-cols-[72px_1.4fr_0.8fr_0.8fr] items-center gap-4 rounded-2xl border border-[#ed1f24]/10 bg-[#fcfcfc] px-4 py-4"
                 >
+                  <div className="h-[72px] w-[72px] overflow-hidden rounded-xl border border-[#ed1f24]/10 bg-white">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
                   <div>
                     <p className="text-base font-medium tracking-[-0.02em]">
                       {item.name}
                     </p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.22em] text-black/35">
+                    <p className="mt-1 text-xs uppercase tracking-[0.22em] text-[#ed1f24]/35">
                       Tracked Consumption Unit
                     </p>
                   </div>
 
-                  <div className="text-sm text-black/70">{item.qty}</div>
+                  <div className="text-sm text-[#ed1f24]/70">{item.qty}</div>
 
                   <div className="justify-self-end">
-                    <span className="rounded-full border border-black/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-black/55">
+                    <span className="rounded-full border border-[#ed1f24]/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-[#ed1f24]/55">
                       {item.status}
                     </span>
                   </div>
@@ -392,10 +429,10 @@ export default function GridFridge2066UI() {
               ))}
             </div>
 
-            <div className="mt-6 rounded-[24px] border border-black/10 bg-[#f8fafb] p-5">
+            <div className="mt-6 rounded-[24px] border border-[#ed1f24]/10 bg-[#f8fafb] p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+                  <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                     Consumption Forecast
                   </div>
                   <h3 className="mt-2 text-lg font-medium tracking-[-0.03em]">
@@ -403,14 +440,14 @@ export default function GridFridge2066UI() {
                   </h3>
                 </div>
 
-                <div className="text-sm text-black/45">Confidence 96.2%</div>
+                <div className="text-sm text-[#ed1f24]/45">Confidence 96.2%</div>
               </div>
 
-              <div className="mt-4 h-3 overflow-hidden rounded-full bg-black/5">
-                <div className="h-full w-[78%] rounded-full bg-black/70" />
+              <div className="mt-4 h-3 overflow-hidden rounded-full bg-[#ed1f24]/5">
+                <div className="h-full w-[78%] rounded-full bg-[#ed1f24]/70" />
               </div>
 
-              <div className="mt-3 flex items-center justify-between text-sm text-black/55">
+              <div className="mt-3 flex items-center justify-between text-sm text-[#ed1f24]/55">
                 <span>Restock threshold approaching</span>
                 <span>ETA prediction: 19:10</span>
               </div>
@@ -419,7 +456,7 @@ export default function GridFridge2066UI() {
 
           <section className="bg-[#fbfcfc] p-6 md:p-8 xl:col-span-3">
             <div>
-              <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+              <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                 Algorithm Notice
               </div>
               <h2 className="mt-2 text-2xl font-medium tracking-[-0.04em]">
@@ -427,12 +464,12 @@ export default function GridFridge2066UI() {
               </h2>
             </div>
 
-            <div className="mt-6 rounded-[24px] border border-black/10 bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+            <div className="mt-6 rounded-[24px] border border-[#ed1f24]/10 bg-white p-5 shadow-[0_8px_30px_rgba(237,31,36,0.03)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-[0.25em] text-black/35">
+                <span className="text-xs uppercase tracking-[0.25em] text-[#ed1f24]/35">
                   Priority Alert
                 </span>
-                <span className="rounded-full border border-black/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.25em] text-black/45">
+                <span className="rounded-full border border-[#ed1f24]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.25em] text-[#ed1f24]/45">
                   Grid AI
                 </span>
               </div>
@@ -445,7 +482,7 @@ export default function GridFridge2066UI() {
                 {suggestions.map((item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-black/10 bg-[#f7f8f8] px-4 py-3 text-sm leading-relaxed text-black/68"
+                    className="rounded-2xl border border-[#ed1f24]/10 bg-[#f7f8f8] px-4 py-3 text-sm leading-relaxed text-[#ed1f24]/68"
                   >
                     {item}
                   </div>
@@ -453,24 +490,24 @@ export default function GridFridge2066UI() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <button className="rounded-2xl border border-black/10 bg-black px-4 py-3 text-sm tracking-[0.02em] text-white">
+                <button className="rounded-2xl border border-[#ed1f24]/10 bg-[#ed1f24] px-4 py-3 text-sm tracking-[0.02em] text-white">
                   Approve Order
                 </button>
-                <button className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm tracking-[0.02em] text-black/70">
+                <button className="rounded-2xl border border-[#ed1f24]/10 bg-white px-4 py-3 text-sm tracking-[0.02em] text-[#ed1f24]/70">
                   Delay 6h
                 </button>
               </div>
 
-              <button className="mt-3 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm tracking-[0.02em] text-black/70">
+              <button className="mt-3 w-full rounded-2xl border border-[#ed1f24]/10 bg-white px-4 py-3 text-sm tracking-[0.02em] text-[#ed1f24]/70">
                 Review Alternatives
               </button>
             </div>
 
-            <div className="mt-6 rounded-[24px] border border-black/10 bg-white p-5">
-              <div className="text-[11px] uppercase tracking-[0.3em] text-black/35">
+            <div className="mt-6 rounded-[24px] border border-[#ed1f24]/10 bg-white p-5">
+              <div className="text-[11px] uppercase tracking-[0.3em] text-[#ed1f24]/35">
                 Delivery / Subscription
               </div>
-              <div className="mt-4 space-y-3 text-sm text-black/65">
+              <div className="mt-4 space-y-3 text-sm text-[#ed1f24]/65">
                 <div className="flex items-center justify-between">
                   <span>Grid Essentials Plan</span>
                   <span>Active</span>
@@ -490,9 +527,9 @@ export default function GridFridge2066UI() {
       </div>
 
       {showAd && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 md:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#ed1f24]/80 p-4 md:p-6">
           <div
-            className="relative w-full max-w-6xl overflow-hidden rounded-[28px] border border-white/15 bg-black shadow-2xl"
+            className="relative w-full max-w-6xl overflow-hidden rounded-[28px] border border-white/15 bg-[#ed1f24] shadow-2xl"
             onClick={handleAdClick}
           >
             <video
@@ -503,7 +540,7 @@ export default function GridFridge2066UI() {
               onEnded={handleAdEnded}
             />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#ed1f24]/70 via-transparent to-transparent" />
 
             <div className="absolute left-6 top-6 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-white/80 backdrop-blur-sm">
               Sponsored Interruption
@@ -515,7 +552,7 @@ export default function GridFridge2066UI() {
                   lockedVisible ? "opacity-100" : "opacity-0"
                 }`}
               >
-                <div className="flex w-full max-w-2xl flex-col items-center justify-center rounded-[28px] border border-white/15 bg-black/80 p-8 text-center backdrop-blur-md md:p-12">
+                <div className="flex w-full max-w-2xl flex-col items-center justify-center rounded-[28px] border border-white/15 bg-[#ed1f24]/80 p-8 text-center backdrop-blur-md md:p-12">
                   <img
                     src="/Locked.png"
                     alt="Locked icon"
@@ -547,8 +584,8 @@ function MetricCard({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-black/10 bg-white p-4">
-      <div className="text-[10px] uppercase tracking-[0.24em] text-black/35">
+    <div className="rounded-2xl border border-[#ed1f24]/10 bg-white p-4">
+      <div className="text-[10px] uppercase tracking-[0.24em] text-[#ed1f24]/35">
         {label}
       </div>
       <div className="mt-2 text-lg font-medium tracking-[-0.03em]">
